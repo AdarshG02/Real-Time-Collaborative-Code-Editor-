@@ -7,7 +7,10 @@ const app = express();
 
 import cors from 'cors';
 
-import connectDB from './DB/index.js';
+import dns from "dns"
+dns.setServers(["8.8.8.8", "8.8.4.4"]);  //New Node v25 had issue with connecting mongodb forced dns servers
+
+import connectDB from './Models/DB/index.js';
 connectDB(); //Database connection
 
 
@@ -21,7 +24,7 @@ import setupSocket from "./socket/editor.socket.js";
 import { createServer } from 'node:http';
 
 const server = createServer(app);
-const io = new setupSocket(server);
+setupSocket(server);
 
 
 const port = process.env.PORT || 3000;
@@ -37,7 +40,7 @@ app.use('/synapse', authRoutes);
 //Home page
 app.use('/synapse/home', homeRoute);
 
-
-app.listen(port, () => {
+//app.listen() vs server.listen()
+server.listen(port, () => {
     console.log(`Server is listening on port ${port}`);
 });

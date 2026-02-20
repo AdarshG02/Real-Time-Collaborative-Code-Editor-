@@ -31,7 +31,7 @@ router.post('/login', async(req, res) => {
         //Generate token/session
         const token = jwt.sign(
             { id: user._id, username: user.username },
-            "secretkey",
+            process.env.JWT_SECRET,
             { expiresIn: "1h"} // good practice, adding expiry
         );
     

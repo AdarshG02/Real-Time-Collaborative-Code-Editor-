@@ -1,3 +1,6 @@
 server/node_modules
 .env
 Documentation/
+server/clientA.js
+server/clientB.js
+test.js

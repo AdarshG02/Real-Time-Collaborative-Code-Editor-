@@ -1,4 +1,5 @@
 import { Server } from "socket.io";
+import Room from "../Models/room.models.js";
 
 export default function setupSocket(server) {
   const io = new Server(server, {
@@ -10,10 +11,22 @@ export default function setupSocket(server) {
   
 
     //Joining a room
-    socket.on("join-room",({ roomId, username }) => {
+    socket.on("join-room",async ({ roomId, username }) => {
       socket.join(roomId);
       console.log(`${username} joined room ${roomId}`);
 
+      //Checking if the room exists in the database.
+      let room = await Room.findOne({ roomId }); 
+
+      if(!room){
+        return socket.emit("error", { message: "Room not found"});
+      }
+
+      //Send existing code to the joined user.
+      socket.emit("room-code", {
+        code: room.code
+      });
+      
       socket.to(roomId).emit("user-joined", { username }); //Letting all the users in the room know that a new user has joined the room.
     });
 

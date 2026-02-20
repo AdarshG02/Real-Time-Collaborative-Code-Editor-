@@ -3,8 +3,8 @@ import dotenv from 'dotenv';
 dotenv.config({path: 'D:/projects/RealTimeCodeCollaboration/server/.env'});
 
 import mongoose from 'mongoose';
-
-const db_name = process.env.DB_NAME; 
+ 
+const db_name = process.env.DB_NAME;
 
 const connectDB = async () => {
     try{
