@@ -1,13 +1,15 @@
+import { Navigate } from "react-router-dom";
 
-function Home(){
-    return(
+function Home() {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        return <Navigate to="/synapse/auth" replace />;
+    }
+
+    return (
         <div>
-
-        <h1>This is the home page</h1>
-        <p>It will essentially contain three part Create a room, Enter a room, List of rooms</p>
-
+            <h1>This is the home page</h1>
         </div>
     );
 }
-
-export default Home;

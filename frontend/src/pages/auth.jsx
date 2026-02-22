@@ -39,6 +39,7 @@ function Auth(){
 
             //Redirect after successful login
             if (isLogin) {
+                localStorage.setItem("token", data.token); //storing token locally
                 navigate("/synapse/home");
             }
         }

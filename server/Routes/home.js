@@ -4,6 +4,27 @@ const router = express.Router();
 import createRoom from './createroom.js';
 import Room from '../Models/room.models.js'; //Transitive imports are not possible in javascript. Hence this was again imported here despite being already imported in creatroom.js.
 
+//Importing the middleware for auth handling
+import handleAuth from "../middleware/handleAuth.js";
+//Importing Schema
+import User from '../Models/user.models.js';
+
+//The dashboard(unique home)
+router.get("/dashboard", handleAuth, async (req, res) => {
+    try {
+        //Coming from JWT
+        const userId = req.user.id;
+        const user = await User.findById(userId).select("-password");
+        res.json({
+            message: "Dashboard data",
+            user
+        });
+        
+    } catch (error){
+        res.status(500).json({ message: "Server error" });
+    }
+});
+
 //Futher, heavy modifications will be made in this folder/perhaps this part after the frontend part is made with React+Vite
 router.get('/', (req, res) => {
     res.send("Welcome to the home page of Synapse!");
